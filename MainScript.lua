@@ -6,13 +6,12 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
--- Import modules
-local Modules = script.Parent:WaitForChild("Modules")
-local ESP = require(Modules:WaitForChild("ESP"))
-local Noclip = require(Modules:WaitForChild("Noclip"))
-local Fly = require(Modules:WaitForChild("Fly"))
-local Admin = require(Modules:WaitForChild("Admin"))
-local Speed = require(Modules:WaitForChild("Speed"))
+-- Import langsung dari file luar
+local ESP = require(script:WaitForChild("ESP"))
+local Noclip = require(script:WaitForChild("Noclip"))
+local Fly = require(script:WaitForChild("Fly"))
+local Admin = require(script:WaitForChild("Admin"))
+local Speed = require(script:WaitForChild("Speed"))
 
 -- GUI
 local screenGui = Instance.new("ScreenGui", playerGui)
@@ -57,7 +56,7 @@ title.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
 title.TextColor3 = Color3.fromRGB(255, 255, 255)
 title.TextScaled = true
 
--- Fungsi tombol 1x jalan
+-- Fungsi tombol
 local function createButton(name, moduleFunc, order)
     local button = Instance.new("TextButton", menuFrame)
     button.Size = UDim2.new(1, -20, 0, 30)
@@ -67,7 +66,7 @@ local function createButton(name, moduleFunc, order)
     button.Text = name
 
     button.MouseButton1Click:Connect(function()
-        moduleFunc() -- langsung jalanin fiturnya
+        moduleFunc()
     end)
 end
 
